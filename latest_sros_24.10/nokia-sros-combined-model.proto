@@ -321671,7 +321671,25 @@ message root {
                     // keys, fields, sub-containers
                     yang_type_int32 esa_id = 1 [(yang_leaf_name)="esa-id"];
                     yang_type_int32 vm = 2 [(yang_leaf_name)="vm"];
-                    msg_resources resources = 3 [(yang_leaf_name)="resources"];
+                    yang_type_enum_state state = 3 [(yang_leaf_name)="state"];
+                    msg_resources resources = 4 [(yang_leaf_name)="resources"];
+
+                    message yang_type_enum_state {
+                        enum enum_value {
+                            INVALID_ENUM                   = 0; //every enum must contain zero
+                            inactive                       = 1 [(yang_enum_value_name)="inactive"];
+                            active                         = 2 [(yang_enum_value_name)="active"];
+                            needs_reset                    = 3 [(yang_enum_value_name)="needs-reset"];
+                            resetting                      = 4 [(yang_enum_value_name)="resetting"];
+                            needs_reconcile                = 5 [(yang_enum_value_name)="needs-reconcile"];
+                            reconciling                    = 6 [(yang_enum_value_name)="reconciling"];
+                            needs_audit                    = 7 [(yang_enum_value_name)="needs-audit"];
+                            auditing                       = 8 [(yang_enum_value_name)="auditing"];
+                            failed_bypass                  = 9 [(yang_enum_value_name)="failed-bypass"];
+                            active_bypass                  = 10 [(yang_enum_value_name)="active-bypass"];
+                        }
+                        enum_value value = 1;
+                    }
 
                     message msg_resources {
                         option (yang_path) = "/state/isa/map-t-group/esa/resources";
